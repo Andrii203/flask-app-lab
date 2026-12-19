@@ -5,3 +5,7 @@ __pycache__/
 .env
 .idea/
 .vscode/
+data/
+logs/
+app/products/static/uploads/*
+!app/products/static/uploads/.gitkeep
