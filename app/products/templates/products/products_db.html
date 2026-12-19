@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Лабораторна №7 — дані БД{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-1">Зв'язки та міграції: дані у БД</h1>
+<p class="text-muted mb-4">Таблиці <code>categories</code> і <code>products</code> (SQLAlchemy ORM, зв'язок One-to-Many). Структура БД створюється міграціями Flask-Migrate.</p>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="card app-card h-100">
+      <div class="card-body">
+        <h2 class="h5">categories</h2>
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>id</th><th>name</th><th>продуктів</th></tr></thead>
+          <tbody>
+            {% for c in categories %}
+            <tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.products|length }}</td></tr>
+            {% else %}
+            <tr><td colspan="3" class="text-muted">Немає категорій</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-8">
+    <section class="card app-card h-100">
+      <div class="card-body">
+        <h2 class="h5">products</h2>
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>id</th><th>name</th><th>price</th><th>category_id</th><th>категорія</th><th>active</th><th>created_at</th></tr></thead>
+          <tbody>
+            {% for p in products %}
+            <tr>
+              <td>{{ p.id }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ "%.2f"|format(p.price) }}</td>
+              <td>{{ p.category_id if p.category_id is not none else "NULL" }}</td>
+              <td>{{ p.category.name if p.category else "—" }}</td>
+              <td>{% if p.active %}<span class="badge bg-success">1</span>{% else %}<span class="badge bg-secondary">0</span>{% endif %}</td>
+              <td class="small">{{ p.created_at.strftime('%Y-%m-%d %H:%M:%S') if p.created_at else "" }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-muted">Немає продуктів</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
