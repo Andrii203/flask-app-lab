@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-md navbar-dark site-nav">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="{{ url_for('lab2.resume') }}">А. Волосянко</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'lab2.resume' %}active{% endif %}"
+             href="{{ url_for('lab2.resume') }}">Резюме</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'lab2.contacts' %}active{% endif %}"
+             href="{{ url_for('lab2.contacts') }}">Контакти</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('index') }}">Усі лабораторні</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
