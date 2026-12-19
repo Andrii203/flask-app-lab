@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <section class="card app-card">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Вхід у систему</h1>
+        <form method="post" action="{{ url_for('users.login') }}">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Пароль</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+          <button type="submit" class="btn btn-dark w-100">Увійти</button>
+        </form>
+        <p class="text-muted small mt-3 mb-0">Тестовий користувач: <code>admin</code> / <code>password123</code></p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
