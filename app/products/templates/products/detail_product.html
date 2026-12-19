@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('products.products_list') }}" class="d-inline-block mb-3">&larr; До списку товарів</a>
+<section class="card app-card">
+  <div class="card-body">
+    <p class="text-muted mb-1">Товар #{{ product.id }}</p>
+    <h1 class="h3">{{ product.name }}</h1>
+    <p>{{ product.content }}</p>
+    <p class="price mb-0">${{ product.price }}</p>
+  </div>
+</section>
+{% endblock %}
