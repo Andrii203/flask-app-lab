@@ -1,0 +1,75 @@
+{% extends "lab2/base.html" %}
+
+{% block content %}
+<div class="row g-4">
+  <aside class="col-lg-3">
+    <nav class="section-nav sticky-lg-top" aria-label="Розділи резюме">
+      <div class="list-group">
+        <a class="list-group-item list-group-item-action" href="#about">Про себе</a>
+        <a class="list-group-item list-group-item-action" href="#education">Освіта</a>
+        <a class="list-group-item list-group-item-action" href="#skills">Навички</a>
+        <a class="list-group-item list-group-item-action" href="#tech">Технології</a>
+        <a class="list-group-item list-group-item-action" href="#projects">Проєкти</a>
+      </div>
+    </nav>
+  </aside>
+
+  <article class="col-lg-9">
+    <section id="about" class="card resume-card mb-4">
+      <div class="card-body d-flex flex-column flex-md-row gap-4 align-items-md-center">
+        <img src="{{ url_for('static', filename='images/avatar.svg') }}" alt="Фото: {{ resume.name }}"
+             class="avatar">
+        <div>
+          <h2 class="h3 mb-1">{{ resume.name }}</h2>
+          <p class="text-accent fw-semibold mb-2">{{ resume.position }}</p>
+          <h3 class="h5">Про себе</h3>
+          <p class="mb-0">{{ resume.about }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="card resume-card mb-4">
+      <div class="card-body">
+        <h3 class="h5">Освіта</h3>
+        {% for item in resume.education %}
+        <div class="timeline-item">
+          <span class="badge bg-accent">{{ item.period }}</span>
+          <p class="fw-semibold mb-0 mt-2">{{ item.place }}</p>
+          <p class="text-muted mb-0">{{ item.details }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="skills" class="card resume-card mb-4">
+      <div class="card-body">
+        <h3 class="h5">Навички</h3>
+        <ul class="mb-0">
+          {% for skill in resume.skills %}<li>{{ skill }}</li>{% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section id="tech" class="card resume-card mb-4">
+      <div class="card-body">
+        <h3 class="h5">Технології</h3>
+        <div class="d-flex flex-wrap gap-2">
+          {% for tech in resume.technologies %}<span class="tech-chip">{{ tech }}</span>{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="card resume-card mb-4">
+      <div class="card-body">
+        <h3 class="h5">Досвід роботи / Проєкти</h3>
+        {% for p in resume.projects %}
+        <div class="timeline-item">
+          <p class="fw-semibold mb-0">{{ p.title }} <span class="text-muted fw-normal">· {{ p.year }}</span></p>
+          <p class="mb-0">{{ p.text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </article>
+</div>
+{% endblock %}

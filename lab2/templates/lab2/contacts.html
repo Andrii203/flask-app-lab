@@ -1,0 +1,44 @@
+{% extends "lab2/base.html" %}
+
+{% block content %}
+<div class="row g-4">
+  <section class="col-lg-5">
+    <div class="card resume-card h-100">
+      <div class="card-body">
+        <h2 class="h5">Мої контакти</h2>
+        <address class="mb-0">
+          <p class="mb-2"><strong>Email:</strong> <a href="mailto:student@example.com">student@example.com</a></p>
+          <p class="mb-2"><strong>GitHub:</strong> <a href="https://github.com/Andrii203">github.com/Andrii203</a></p>
+          <p class="mb-0"><strong>Місто:</strong> Україна</p>
+        </address>
+      </div>
+    </div>
+  </section>
+
+  <section class="col-lg-7">
+    <div class="card resume-card">
+      <div class="card-body">
+        <h2 class="h5">Надіслати повідомлення</h2>
+        {% if sent_name %}
+        <div class="alert alert-success">Дякую, {{ sent_name }}! Форма поки що працює як заглушка, повідомлення нікуди не надсилається.</div>
+        {% endif %}
+        <form method="post" action="{{ url_for('lab2.contacts') }}">
+          <div class="mb-3">
+            <label for="name" class="form-label">Ім'я</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Повідомлення</label>
+            <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent">Надіслати</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

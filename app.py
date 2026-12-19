@@ -1,12 +1,13 @@
 from flask import Flask, render_template
 
 from lab1 import lab1_bp
+from lab2 import lab2_bp
 
 app = Flask(__name__)
 
 LABS = [
     {"num": 1, "title": "Вступ. Найпростіший Flask-додаток", "url": "/lab1/"},
-    {"num": 2, "title": "Маршрутизація та шаблони", "url": None},
+    {"num": 2, "title": "Маршрутизація та шаблони", "url": "/lab2/"},
     {"num": 3, "title": "Модульна структура. Blueprints", "url": None},
     {"num": 4, "title": "Сесії та кукі", "url": None},
     {"num": 5, "title": "WTF-форми", "url": None},
@@ -17,6 +18,7 @@ LABS = [
 ]
 
 app.register_blueprint(lab1_bp, url_prefix="/lab1")
+app.register_blueprint(lab2_bp, url_prefix="/lab2")
 
 
 @app.route("/")
