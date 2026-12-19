@@ -7,7 +7,7 @@ LABS = [
     {"num": 4, "title": "Сесії та кукі", "url": "/users/login"},
     {"num": 5, "title": "WTF-форми", "url": "/products/"},
     {"num": 6, "title": "ORM. SQLAlchemy. Операції CRUD", "url": "/post"},
-    {"num": 7, "title": "Зв'язки. Робота із міграціями", "url": None},
+    {"num": 7, "title": "Зв'язки. Робота із міграціями", "url": "/products/db"},
     {"num": 8, "title": "ORM. Зв'язки між моделями", "url": None},
     {"num": 9, "title": "Реєстрація і аутентифікація користувачів", "url": None},
 ]
