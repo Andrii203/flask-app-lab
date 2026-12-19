@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вебпрограмування мовою Python — лабораторні</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Вебпрограмування мовою Python</h1>
+    <p class="sub">Лабораторні роботи. Оберіть роботу:</p>
+    <ul class="labs">
+      {% for lab in labs %}
+      <li>
+        {% if lab.url %}
+        <a href="{{ lab.url }}"><span class="num">№{{ lab.num }}</span> {{ lab.title }}</a>
+        {% else %}
+        <span class="todo"><span class="num">№{{ lab.num }}</span> {{ lab.title }} <em>(у розробці)</em></span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
