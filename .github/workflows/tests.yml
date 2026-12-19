@@ -68,3 +68,9 @@ jobs:
       - name: Show generated migration files
         run: |
           cd /tmp/demo && for f in migrations/alembic.ini migrations/env.py migrations/script.py.mako migrations/README migrations/versions/*.py; do echo "===== $f"; cat "$f"; done
+      - name: Apply committed migrations to a fresh database
+        run: |
+          rm -rf instance
+          flask db upgrade
+          flask db current
+          flask db check
