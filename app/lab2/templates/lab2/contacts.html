@@ -1,6 +1,15 @@
 {% extends "lab2/base.html" %}
+{% from "macros.html" import render_field %}
 
 {% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+  </div>
+  {% endfor %}
+{% endwith %}
 <div class="row g-4">
   <section class="col-lg-5">
     <div class="card resume-card h-100">
@@ -19,23 +28,14 @@
     <div class="card resume-card">
       <div class="card-body">
         <h2 class="h5">Надіслати повідомлення</h2>
-        {% if sent_name %}
-        <div class="alert alert-success">Дякую, {{ sent_name }}! Форма поки що працює як заглушка, повідомлення нікуди не надсилається.</div>
-        {% endif %}
-        <form method="post" action="{{ url_for('lab2.contacts') }}">
-          <div class="mb-3">
-            <label for="name" class="form-label">Ім'я</label>
-            <input type="text" class="form-control" id="name" name="name" required>
-          </div>
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="form-control" id="email" name="email" required>
-          </div>
-          <div class="mb-3">
-            <label for="message" class="form-label">Повідомлення</label>
-            <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-accent">Надіслати</button>
+        <form method="post" action="{{ url_for('lab2.contacts') }}" novalidate>
+          {{ form.hidden_tag() }}
+          {{ render_field(form.name) }}
+          {{ render_field(form.email, type="email") }}
+          {{ render_field(form.phone, placeholder="+380XXXXXXXXX") }}
+          {{ render_field(form.subject, class_="form-select") }}
+          {{ render_field(form.message, rows=4) }}
+          {{ form.submit(class_="btn btn-accent") }}
         </form>
       </div>
     </div>
