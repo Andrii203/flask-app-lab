@@ -78,6 +78,8 @@ jobs:
           python -c "import sqlite3; c=sqlite3.connect('instance/data.sqlite'); [print(t, c.execute('select * from ' + t).fetchall()) for t in ('categories', 'products', 'alembic_version')]"
 
   lab7-migrations:
+    # хід лабораторної №7 відтворюється лише у гілці lab7 (далі модель змінювалась)
+    if: github.ref_name == 'lab7'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -92,3 +94,15 @@ jobs:
         run: |
           cd /tmp/lab7demo
           for f in $(ls -tr migrations/versions/*.py | grep -v -e dd928d38d15a -e 4d1e8ba890e2); do echo "===== $f"; cat "$f"; done
+
+  lab8-relations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: "Lab 8: relations User-Post (1:N) and Post-Tag (M:N), eager loading"
+        run: bash scripts/lab8/demo.sh

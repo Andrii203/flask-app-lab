@@ -3,3 +3,6 @@
 .post-img { height: 150px; object-fit: cover; }
 .post-badge { background: #e7eefc; color: #1f4fa3; font-weight: 600; }
 .post-content { white-space: pre-line; line-height: 1.6; }
+.post-tag { display: inline-block; margin: 0 .35rem .35rem 0; padding: .2rem .6rem; border-radius: 999px; background: #fff4e5; color: #b35c00; border: 1px solid #ffd8a8; font-size: .8rem; font-weight: 600; text-decoration: none; transition: background .15s; }
+.post-tag:hover { background: #ffe8cc; color: #8f4700; }
+.post-tag-lg { font-size: 1rem; vertical-align: middle; }

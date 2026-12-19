@@ -18,6 +18,9 @@
         <div class="col-md-4">
           {{ render_field(form.publish_date) }}
           {{ render_field(form.category, class_="form-select") }}
+          {{ render_field(form.author_id, class_="form-select") }}
+          {{ render_field(form.tags, class_="form-select", size=5) }}
+          <div class="form-text mb-3">Кілька тегів — з Ctrl (Cmd на Mac).</div>
           <div class="form-check mb-3">
             {{ form.enabled(class_="form-check-input") }}
             {{ form.enabled.label(class_="form-check-label") }}
