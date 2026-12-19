@@ -4,7 +4,9 @@ import shutil
 import tempfile
 import unittest
 
-from app import app
+from app import create_app
+
+app = create_app("testing")
 
 
 class ProductsCrudTestCase(unittest.TestCase):
