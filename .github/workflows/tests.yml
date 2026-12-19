@@ -74,3 +74,19 @@ jobs:
           flask db upgrade
           flask db current
           flask db check
+
+  lab7-migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: "Lab 7: relations and migrations (full walkthrough)"
+        run: bash scripts/lab7/demo.sh
+      - name: "Lab 7: generated migration files"
+        run: |
+          cd /tmp/lab7demo
+          for f in $(ls -tr migrations/versions/*.py | grep -v -e dd928d38d15a -e 4d1e8ba890e2); do echo "===== $f"; cat "$f"; done
