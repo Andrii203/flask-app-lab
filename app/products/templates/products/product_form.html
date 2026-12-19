@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('products.products_list') }}" class="d-inline-block mb-3">&larr; До списку товарів</a>
+<section class="card app-card">
+  <div class="card-body">
+    <h1 class="h4 mb-3">{{ title }}</h1>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="row">
+        <div class="col-md-7">
+          {{ render_field(form.name) }}
+          {{ render_field(form.content) }}
+        </div>
+        <div class="col-md-5">
+          {{ render_field(form.price, step="0.01") }}
+          {{ render_field(form.category, class_="form-select") }}
+          {{ render_field(form.quantity) }}
+          {{ render_field(form.image, accept=".png,.jpg,.jpeg") }}
+          {% if product and product.image %}
+          <p class="small text-muted">Поточне зображення буде збережено, якщо не обрати нове.</p>
+          <img src="{{ url_for('products.static', filename=product.image) }}" class="img-thumbnail mb-3" style="max-height:120px" alt="">
+          {% endif %}
+        </div>
+      </div>
+      {{ form.submit(class_="btn btn-success") }}
+    </form>
+  </div>
+</section>
+{% endblock %}
