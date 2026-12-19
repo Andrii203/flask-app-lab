@@ -74,6 +74,8 @@ jobs:
           flask db upgrade
           flask db current
           flask db check
+          flask db history
+          python -c "import sqlite3; c=sqlite3.connect('instance/data.sqlite'); [print(t, c.execute('select * from ' + t).fetchall()) for t in ('categories', 'products', 'alembic_version')]"
 
   lab7-migrations:
     runs-on: ubuntu-latest
