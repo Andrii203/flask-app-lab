@@ -5,11 +5,32 @@
 {% block content %}
 <a href="{{ url_for('products.products_list') }}" class="d-inline-block mb-3">&larr; До списку товарів</a>
 <section class="card app-card">
-  <div class="card-body">
-    <p class="text-muted mb-1">Товар #{{ product.id }}</p>
-    <h1 class="h3">{{ product.name }}</h1>
-    <p>{{ product.content }}</p>
-    <p class="price mb-0">${{ product.price }}</p>
+  <div class="row g-0">
+    <div class="col-md-5">
+      {% if product.image %}
+      <img src="{{ url_for('products.static', filename=product.image) }}" class="img-fluid rounded-start product-detail-img" alt="{{ product.name }}">
+      {% else %}
+      <div class="product-img product-img-empty h-100">Без зображення</div>
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <div class="card-body">
+        <p class="text-muted mb-1">Товар #{{ product.id }} · {{ categories.get(product.category, product.category) }}</p>
+        <h1 class="h3">{{ product.name }}</h1>
+        <p>{{ product.content }}</p>
+        <p class="price mb-1">${{ "%.2f"|format(product.price) }}</p>
+        <p class="mb-1">Кількість: {{ product.quantity }} шт.</p>
+        <p class="text-muted small">Додано: {{ product.created_at | replace("T", " ") }}</p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-dark" href="{{ url_for('products.edit_product', product_id=product.id) }}">Редагувати</a>
+          <form method="post" action="{{ url_for('products.delete_product', product_id=product.id) }}"
+                onsubmit="return confirm('Видалити товар «{{ product.name }}»?');">
+            {{ delete_form.hidden_tag() }}
+            <button type="submit" class="btn btn-danger">Видалити</button>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

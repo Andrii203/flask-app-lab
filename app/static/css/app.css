@@ -22,3 +22,6 @@ body { background: #f2f4f7; font-family: "Segoe UI", system-ui, sans-serif; colo
 .profile-dark .form-control::placeholder { color: #8b93a6; }
 .profile-dark .profile-table { --bs-table-bg: transparent; --bs-table-color: #e7eaf0; border-color: #4a5266; }
 .profile-light .profile-card { border: 1px solid #e3e7ee; }
+.product-img { height: 180px; object-fit: cover; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.product-img-empty { display: flex; align-items: center; justify-content: center; background: #e9edf3; color: #8a93a3; }
+.product-detail-img { max-height: 360px; width: 100%; object-fit: cover; }
