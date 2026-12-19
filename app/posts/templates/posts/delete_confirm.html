@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Видалення поста{% endblock %}
+
+{% block content %}
+<section class="card app-card mx-auto" style="max-width: 560px;">
+  <div class="card-body text-center p-4">
+    <h1 class="h4">Видалити пост?</h1>
+    <p class="mb-4">Ви дійсно хочете видалити пост <strong>«{{ post.title }}»</strong>? Цю дію не можна скасувати.</p>
+    <form method="post" class="d-flex justify-content-center gap-2">
+      {{ form.hidden_tag() }}
+      {{ form.submit(class_="btn btn-danger") }}
+      <a class="btn btn-outline-secondary" href="{{ url_for('posts.detail_post', post_id=post.id) }}">Скасувати</a>
+    </form>
+  </div>
+</section>
+{% endblock %}
