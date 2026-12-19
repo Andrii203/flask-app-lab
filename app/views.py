@@ -6,7 +6,7 @@ LABS = [
     {"num": 1, "title": "Вступ. Найпростіший Flask-додаток", "url": "/lab1/"},
     {"num": 2, "title": "Маршрутизація та шаблони", "url": "/lab2/"},
     {"num": 3, "title": "Модульна структура. Blueprints", "url": "/homepage"},
-    {"num": 4, "title": "Сесії та кукі", "url": None},
+    {"num": 4, "title": "Сесії та кукі", "url": "/users/login"},
     {"num": 5, "title": "WTF-форми", "url": None},
     {"num": 6, "title": "ORM. SQLAlchemy. Операції CRUD", "url": None},
     {"num": 7, "title": "Зв'язки. Робота із міграціями", "url": None},

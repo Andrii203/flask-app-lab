@@ -12,3 +12,13 @@ body { background: #f2f4f7; font-family: "Segoe UI", system-ui, sans-serif; colo
 .product-card:hover { transform: translateY(-3px); }
 .price { color: #1f8a4c; font-weight: 700; font-size: 1.2rem; }
 .app-footer { background: #343a40; color: #aab2bf; font-size: .9rem; }
+.app-header .nav-link { color: #cfd5df; }
+.app-header .nav-link:hover { color: #fff; }
+.profile { border-radius: 16px; padding: 1.5rem; transition: background .2s, color .2s; }
+.profile-light { background: #ffffff; color: #1f2533; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.profile-dark { background: #1e2330; color: #e7eaf0; }
+.profile-dark .profile-card { background: #2a3040; color: #e7eaf0; border-color: #3a4152; }
+.profile-dark .form-control { background: #1e2330; color: #e7eaf0; border-color: #4a5266; }
+.profile-dark .form-control::placeholder { color: #8b93a6; }
+.profile-dark .profile-table { --bs-table-bg: transparent; --bs-table-color: #e7eaf0; border-color: #4a5266; }
+.profile-light .profile-card { border: 1px solid #e3e7ee; }
