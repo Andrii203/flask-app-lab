@@ -1,4 +1,7 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+import logging
+import os
+
+from flask import Blueprint, render_template, redirect, url_for, flash, current_app
 
 lab2_bp = Blueprint("lab2", __name__, template_folder="templates")
 
@@ -37,10 +40,34 @@ def resume():
     return render_template("lab2/resume.html", title="Резюме", resume=RESUME)
 
 
+def _contact_logger():
+    logger = logging.getLogger("contacts")
+    path = os.path.abspath(current_app.config["CONTACT_LOG"])
+    if not any(getattr(h, "baseFilename", None) == path for h in logger.handlers):
+        for old in list(logger.handlers):
+            logger.removeHandler(old)
+            old.close()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        handler = logging.FileHandler(path, encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s | %(message)s"))
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+    return logger
+
+
 @lab2_bp.route("/contacts", methods=["GET", "POST"])
 def contacts():
-    sent_name = None
-    if request.method == "POST":
-        # форма-заглушка: повідомлення нікуди не надсилається
-        sent_name = request.form.get("name", "").strip() or "гість"
-    return render_template("lab2/contacts.html", title="Контакти", sent_name=sent_name)
+    from .forms import ContactForm
+
+    form = ContactForm()
+    if form.validate_on_submit():
+        _contact_logger().info(
+            "name=%s | email=%s | phone=%s | subject=%s | message=%s",
+            form.name.data, form.email.data, form.phone.data, form.subject.data,
+            form.message.data.replace("\n", " "),
+        )
+        flash(f"Дякую, {form.name.data}! Повідомлення надіслано та записано.", "success")
+        return redirect(url_for("lab2.contacts"))  # Post/Redirect/Get
+    if form.is_submitted():
+        flash("Повідомлення не надіслано: виправте помилки у формі.", "danger")
+    return render_template("lab2/contacts.html", title="Контакти", form=form)
