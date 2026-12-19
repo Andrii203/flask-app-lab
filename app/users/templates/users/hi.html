@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Greeting Page{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-3">
+    <!-- Vertical navigation -->
+    <nav class="side-menu">
+      <a href="{{ url_for('home') }}">FlaskApp</a>
+      <a href="{{ url_for('users.greetings', name='John', age=30) }}"
+         class="{% if name == 'JOHN' %}active{% endif %}">Greet John</a>
+      <a href="{{ url_for('users.admin') }}"
+         class="{% if name == 'ADMINISTRATOR' %}active{% endif %}">Admin</a>
+    </nav>
+  </div>
+  <div class="col-md-9">
+    <!-- Main content -->
+    <section class="card app-card">
+      <div class="card-body">
+        <p class="greeting mb-1">Hello :)</p>
+        <h2 class="h4">User: {{ name }}</h2>
+        {% if age %}
+        <p class="mb-0">You are {{ age }} years old.</p>
+        {% else %}
+        <p class="mb-0">Age is unknown.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

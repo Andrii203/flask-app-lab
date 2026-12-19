@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Головна | Flask Application{% endblock %}
+
+{% block content %}
+<section class="card app-card">
+  <div class="card-body">
+    <h1 class="h3">Вітаю на головній сторінці!</h1>
+    <p>Застосунок перебудовано за модульною структурою: пакет <code>app</code>, файл <code>run.py</code>
+      і окремі Blueprints для користувачів і товарів.</p>
+    <ul class="mb-3">
+      <li><a href="{{ url_for('users.greetings', name='John', age=30) }}">Blueprint users — привітання</a></li>
+      <li><a href="{{ url_for('users.admin') }}">Blueprint users — редірект на сторінку адміністратора</a></li>
+      <li><a href="{{ url_for('products.products_list') }}">Blueprint products — список товарів</a></li>
+    </ul>
+    <p class="text-muted small mb-0">Ваш браузер: {{ agent }}</p>
+  </div>
+</section>
+{% endblock %}
