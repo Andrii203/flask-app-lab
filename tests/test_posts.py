@@ -3,6 +3,7 @@ from datetime import datetime
 
 from app import create_app, db
 from app.posts.models import Post
+from app.users.models import User
 
 
 class PostsTestCase(unittest.TestCase):
@@ -40,12 +41,14 @@ class PostsTestCase(unittest.TestCase):
         self.assertEqual(post.author, "Anonymous")
         self.assertEqual(post.category, "news")
 
-    def test_create_post_author_from_session(self):
-        with self.client.session_transaction() as sess:
-            sess["username"] = "admin"
-        self.client.post("/post/create", data=self._form(title="Пост адміна"))
+    def test_create_post_with_author(self):
+        user = User(username="admin", email="admin@example.com", password="x")
+        db.session.add(user)
+        db.session.commit()
+        self.client.post("/post/create", data=self._form(title="Пост адміна", author_id=str(user.id)))
         post = db.session.scalar(db.select(Post).where(Post.title == "Пост адміна"))
         self.assertEqual(post.author, "admin")
+        self.assertEqual(post.user, user)
 
     def test_create_post_validation(self):
         response = self.client.post("/post/create", data=self._form(title=""))
