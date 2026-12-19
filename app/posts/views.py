@@ -1,32 +1,58 @@
-from flask import render_template, redirect, url_for, flash, session
+from flask import render_template, redirect, request, url_for, flash, session
+from sqlalchemy.orm import joinedload, selectinload
 
 from app import db
+from app.users.models import User
 from . import post_bp
-from .forms import PostForm, ConfirmDeleteForm, CATEGORY_CHOICES
-from .models import Post
+from .forms import PostForm, ConfirmDeleteForm, CATEGORY_CHOICES, NO_AUTHOR
+from .models import Post, Tag
 
 CATEGORY_NAMES = dict(CATEGORY_CHOICES)
 
 
+def _selected_tags(form):
+    if not form.tags.data:
+        return []
+    return list(db.session.scalars(db.select(Tag).where(Tag.id.in_(form.tags.data))))
+
+
+def _fill_post(post, form):
+    post.title = form.title.data.strip()
+    post.content = form.content.data.strip()
+    post.is_active = form.enabled.data
+    post.posted = form.publish_date.data
+    post.category = form.category.data
+    post.user_id = form.author_id.data or None
+    post.tags = _selected_tags(form)
+
+
 @post_bp.route("")
 def all_posts():
-    stmt = db.select(Post).where(Post.is_active.is_(True)).order_by(Post.posted.desc())
+    # автори та теги завантажуються заздалегідь (без N+1 запитів)
+    stmt = (
+        db.select(Post)
+        .options(joinedload(Post.user), selectinload(Post.tags))
+        .where(Post.is_active.is_(True))
+    )
+    tag = request.args.get("tag")
+    if tag:
+        stmt = stmt.where(Post.tags.any(Tag.name == tag))
+    stmt = stmt.order_by(Post.posted.desc())
     posts = db.session.scalars(stmt).all()
-    return render_template("posts/all_posts.html", posts=posts, categories=CATEGORY_NAMES)
+    return render_template("posts/all_posts.html", posts=posts, categories=CATEGORY_NAMES, active_tag=tag)
 
 
 @post_bp.route("/create", methods=["GET", "POST"])
 def create_post():
     form = PostForm()
+    if not form.is_submitted() and session.get("username"):
+        # якщо користувач увійшов, він обирається автором за замовчуванням
+        current = db.session.scalar(db.select(User).where(User.username == session["username"]))
+        if current:
+            form.author_id.data = current.id
     if form.validate_on_submit():
-        post = Post(
-            title=form.title.data.strip(),
-            content=form.content.data.strip(),
-            is_active=form.enabled.data,
-            posted=form.publish_date.data,
-            category=form.category.data,
-            author=session.get("username", "Anonymous"),
-        )
+        post = Post()
+        _fill_post(post, form)
         db.session.add(post)
         db.session.commit()
         flash("Post added successfully", "success")
@@ -47,12 +73,10 @@ def update_post(post_id):
     if not form.is_submitted():
         form.publish_date.data = post.posted
         form.enabled.data = post.is_active
+        form.author_id.data = post.user_id or NO_AUTHOR
+        form.tags.data = [t.id for t in post.tags]
     if form.validate_on_submit():
-        post.title = form.title.data.strip()
-        post.content = form.content.data.strip()
-        post.is_active = form.enabled.data
-        post.posted = form.publish_date.data
-        post.category = form.category.data
+        _fill_post(post, form)
         db.session.commit()
         flash("Post updated successfully", "success")
         return redirect(url_for("posts.detail_post", post_id=post.id))
