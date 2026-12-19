@@ -16,3 +16,55 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run unit tests
         run: python -m unittest discover tests -v
+
+  lab6-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: "Part 2: flask shell (create_all, CRUD queries, drop_all)"
+        run: |
+          rm -rf instance
+          flask shell <<'PY'
+          from app import db
+          from app.posts.models import Post
+          db.create_all()
+          db.session.add_all([Post(title="Flask", content="Intro to Flask"), Post(title="ORM", content="SQLAlchemy 2.0"), Post(title="Django ~5", content="Another framework")])
+          db.session.commit()
+          stmt = db.select(Post).order_by(Post.title.asc())
+          print(stmt)
+          posts = db.session.scalars(stmt).all()
+          posts
+          post = db.get_or_404(Post, 3)
+          post
+          db.session.delete(post)
+          db.session.commit()
+          db.session.scalars(db.select(Post)).all()
+          db.session.get(Post, 3) is None
+          db.drop_all()
+          PY
+          rm -rf instance
+      - name: "Part 3: flask db init / migrate / upgrade (in a clean copy)"
+        run: |
+          rm -rf /tmp/demo && cp -r . /tmp/demo && cd /tmp/demo && rm -rf migrations instance
+          flask db --help | head -25
+          # стан моделі до додавання полів is_active та author
+          cp app/posts/models.py /tmp/models_full.py
+          sed -i '/is_active:/d;/author:/d' app/posts/models.py
+          flask db init
+          flask db migrate -m "Initial migration"
+          flask db upgrade
+          python -c "import sqlite3; c=sqlite3.connect('instance/data.sqlite'); print('tables:', [r[0] for r in c.execute(\"select name from sqlite_master where type='table'\")]); print('posts columns:', [r[1] for r in c.execute('pragma table_info(posts)')])"
+          # додаємо нові поля в модель і виконуємо повторну міграцію
+          cp /tmp/models_full.py app/posts/models.py
+          flask db migrate -m "add is_active, author"
+          flask db upgrade
+          python -c "import sqlite3; c=sqlite3.connect('instance/data.sqlite'); print('posts columns:', [r[1] for r in c.execute('pragma table_info(posts)')]); print('alembic_version:', c.execute('select version_num from alembic_version').fetchall())"
+          flask db history
+      - name: Show generated migration files
+        run: |
+          cd /tmp/demo && for f in migrations/alembic.ini migrations/env.py migrations/script.py.mako migrations/README migrations/versions/*.py; do echo "===== $f"; cat "$f"; done
