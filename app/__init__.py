@@ -1,16 +1,51 @@
-from flask import Flask
+import os
 
-app = Flask(__name__)
-app.config.from_pyfile("../config.py")
+from flask import Flask, render_template
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.orm import DeclarativeBase
 
-from . import views  # noqa: E402,F401
+from .config import config
 
-from .lab1 import lab1_bp  # noqa: E402
-from .lab2 import lab2_bp  # noqa: E402
-from .users import user_bp  # noqa: E402
-from .products import products_bp  # noqa: E402
 
-app.register_blueprint(lab1_bp, url_prefix="/lab1")
-app.register_blueprint(lab2_bp, url_prefix="/lab2")
-app.register_blueprint(user_bp)
-app.register_blueprint(products_bp)
+class Base(DeclarativeBase):
+    pass
+
+
+db = SQLAlchemy(model_class=Base)
+migrate = Migrate()
+
+
+def create_app(config_name=None):
+    """Application factory: створює застосунок для режиму development / testing / production."""
+    config_name = config_name or os.environ.get("FLASK_CONFIG", "default")
+    app = Flask(__name__, instance_relative_config=True)
+    app.config.from_object(config[config_name])
+
+    os.makedirs(app.instance_path, exist_ok=True)
+    if not app.config.get("SQLALCHEMY_DATABASE_URI"):
+        app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(app.instance_path, "data.sqlite")
+
+    db.init_app(app)
+    migrate.init_app(app, db)
+
+    from . import views
+    views.register(app)
+
+    from .lab1 import lab1_bp
+    from .lab2 import lab2_bp
+    from .users import user_bp
+    from .products import products_bp
+    from .posts import post_bp
+
+    app.register_blueprint(lab1_bp, url_prefix="/lab1")
+    app.register_blueprint(lab2_bp, url_prefix="/lab2")
+    app.register_blueprint(user_bp)
+    app.register_blueprint(products_bp)
+    app.register_blueprint(post_bp)
+
+    @app.errorhandler(404)
+    def page_not_found(error):
+        return render_template("404.html"), 404
+
+    return app

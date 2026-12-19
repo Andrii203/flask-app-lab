@@ -1,6 +1,8 @@
 import unittest
 
-from app import app  # Переконайтеся, що імпортували ваш Flask-додаток
+from app import create_app
+
+app = create_app("testing")  # Flask-додаток із тестовою конфігурацією
 
 
 class FlaskAppTestCase(unittest.TestCase):
