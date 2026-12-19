@@ -116,3 +116,14 @@ def delete_product(product_id):
     else:
         flash("Не вдалося видалити товар.", "danger")
     return redirect(url_for("products.products_list"))
+
+
+@products_bp.route("/db")
+def products_db():
+    """Лабораторна №7: дані таблиць categories та products із бази даних (SQLAlchemy ORM)."""
+    from app import db
+    from .models import Category, Product
+
+    categories = db.session.scalars(db.select(Category).order_by(Category.id)).all()
+    products = db.session.scalars(db.select(Product).order_by(Product.id)).all()
+    return render_template("products/products_db.html", categories=categories, products=products)
