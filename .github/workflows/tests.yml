@@ -106,3 +106,34 @@ jobs:
         run: pip install -r requirements.txt
       - name: "Lab 8: relations User-Post (1:N) and Post-Tag (M:N), eager loading"
         run: bash scripts/lab8/demo.sh
+
+  lab9-auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: "Lab 9: flask shell - user with bcrypt-hashed password"
+        run: |
+          rm -rf instance
+          flask db upgrade
+          flask shell <<'PY'
+          from app import db, bcrypt
+          from app.users.models import User
+          user = User(username="andrii", email="andrii.volosianko@example.com")
+          user.hash_password("Lab9-secret")
+          db.session.add(user)
+          db.session.commit()
+          db.session.scalars(db.select(User)).all()
+          user = db.session.scalar(db.select(User).where(User.username == "andrii"))
+          user.password
+          bcrypt.check_password_hash(user.password, "Lab9-secret")
+          bcrypt.check_password_hash(user.password, "wrong-password")
+          user.check_password("Lab9-secret")
+          PY
+          rm -rf instance
+      - name: "Lab 9: auth unit tests (verbose)"
+        run: python -m unittest -v tests.test_auth tests.test_sessions
