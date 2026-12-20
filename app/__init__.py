@@ -1,6 +1,8 @@
 import os
 
 from flask import Flask, render_template
+from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
@@ -25,6 +27,12 @@ class Base(DeclarativeBase):
 
 db = SQLAlchemy(model_class=Base)
 migrate = Migrate()
+bcrypt = Bcrypt()
+login_manager = LoginManager()
+# Налаштування переспрямування неавторизованих користувачів
+login_manager.login_view = "users.login"
+login_manager.login_message = "Будь ласка, увійдіть, щоб відкрити цю сторінку."
+login_manager.login_message_category = "warning"
 
 
 def create_app(config_name=None):
@@ -39,6 +47,8 @@ def create_app(config_name=None):
 
     db.init_app(app)
     migrate.init_app(app, db)
+    bcrypt.init_app(app)
+    login_manager.init_app(app)
 
     from . import views
     views.register(app)
