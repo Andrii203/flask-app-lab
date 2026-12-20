@@ -9,7 +9,7 @@ LABS = [
     {"num": 6, "title": "ORM. SQLAlchemy. Операції CRUD", "url": "/post"},
     {"num": 7, "title": "Зв'язки. Робота із міграціями", "url": "/products/db"},
     {"num": 8, "title": "ORM. Зв'язки між моделями", "url": "/post"},
-    {"num": 9, "title": "Реєстрація і аутентифікація користувачів", "url": None},
+    {"num": 9, "title": "Реєстрація і аутентифікація користувачів", "url": "/users/register"},
 ]
 
 

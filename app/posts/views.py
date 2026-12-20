@@ -1,8 +1,8 @@
-from flask import render_template, redirect, request, url_for, flash, session
+from flask import render_template, redirect, request, url_for, flash
+from flask_login import current_user
 from sqlalchemy.orm import joinedload, selectinload
 
 from app import db
-from app.users.models import User
 from . import post_bp
 from .forms import PostForm, ConfirmDeleteForm, CATEGORY_CHOICES, NO_AUTHOR
 from .models import Post, Tag
@@ -45,11 +45,9 @@ def all_posts():
 @post_bp.route("/create", methods=["GET", "POST"])
 def create_post():
     form = PostForm()
-    if not form.is_submitted() and session.get("username"):
+    if not form.is_submitted() and current_user.is_authenticated:
         # якщо користувач увійшов, він обирається автором за замовчуванням
-        current = db.session.scalar(db.select(User).where(User.username == session["username"]))
-        if current:
-            form.author_id.data = current.id
+        form.author_id.data = current_user.id
     if form.validate_on_submit():
         post = Post()
         _fill_post(post, form)
