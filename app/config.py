@@ -22,6 +22,7 @@ class TestingConfig(Config):
     TESTING = True
     WTF_CSRF_ENABLED = False
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    BCRYPT_LOG_ROUNDS = 4  # швидше хешування у тестах
 
 
 class ProductionConfig(Config):
