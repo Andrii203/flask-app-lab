@@ -20,14 +20,16 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Головна</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ url_for('lab2.resume') }}">Резюме</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.greetings', name='John', age=30) }}">Користувачі</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.greetings', name='John', age=30) }}">Привітання</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ url_for('products.products_list') }}">Товари</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ url_for('posts.all_posts') }}">Пости</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.profile') }}">Профіль</a></li>
-          {% if session.get('username') %}
-          <li class="nav-item"><span class="nav-link text-white-50">{{ session['username'] }}</span></li>
+          {% if current_user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.users_list') }}">Користувачі</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.account') }}">Профіль ({{ current_user.username }})</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.logout') }}">Вихід</a></li>
           {% else %}
           <li class="nav-item"><a class="nav-link" href="{{ url_for('users.login') }}">Вхід</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.register') }}">Реєстрація</a></li>
           {% endif %}
           <li class="nav-item"><a class="nav-link" href="{{ url_for('main') }}">Усі лабораторні</a></li>
         </ul>
